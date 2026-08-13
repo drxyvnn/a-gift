@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love ❤️</title>
+<audio id="music" loop>
+    <source src="The 1975 - About You (Official).mp3" type="audio/mpeg">
+</audio>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Poppins", Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+        color: white;
+    }
+
+    /* ---------- SLIDES ---------- */
+
+    .presentation {
+        width: 100%;
+        height: 100vh;
+        position: relative;
+    }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 30px;
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(1.05);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1);
+    }
+
+    .content {
+        width: min(900px, 95%);
+        z-index: 5;
+    }
+
+    /* ---------- TEXT ---------- */
+
+    h1 {
+        font-size: clamp(2.5rem, 8vw, 6rem);
+        margin-bottom: 20px;
+        text-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        font-size: clamp(2rem, 5vw, 4rem);
+        margin-bottom: 25px;
+    }
+
+    p {
+        font-size: clamp(1rem, 2vw, 1.35rem);
+        line-height: 1.8;
+    }
+
+    .pink {
+        color: #ffe4ec;
+    }
+
+    .big-heart {
+        font-size: clamp(5rem, 15vw, 10rem);
+        animation: heartbeat 1.4s infinite;
+        margin-bottom: 20px;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.18);
+        }
+    }
+
+    /* ---------- BUTTONS ---------- */
+
+    button {
+        border: none;
+        background: white;
+        color: #ff4f81;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    /* ---------- PHOTO GRID ---------- */
+
+    .photos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin: 25px auto;
+        max-width: 750px;
+    }
+
+    .photo {
+        height: 200px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.2);
+        border: 3px solid rgba(255,255,255,0.6);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+    }
+
+    .photo:hover img {
+        transform: scale(1.1);
+    }
+
+    /* ---------- LOVE LETTER ---------- */
+
+    .letter {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(15px);
+        padding: 35px;
+        border-radius: 25px;
+        border: 1px solid rgba(255,255,255,0.3);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    .letter p {
+        text-align: left;
+    }
+
+    /* ---------- FLOATING HEARTS ---------- */
+
+    .heart {
+        position: fixed;
+        bottom: -50px;
+        font-size: 25px;
+        animation: floatUp linear forwards;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* ---------- NAVIGATION ---------- */
+
+    .navigation {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+    }
+
+    .counter {
+        position: fixed;
+        top: 20px;
+        right: 25px;
+        z-index: 20;
+        background: rgba(255,255,255,0.2);
+        padding: 8px 15px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+    }
+
+    /* ---------- FINAL SURPRISE ---------- */
+
+    #secretMessage {
+        display: none;
+        margin-top: 25px;
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        animation: appear 1s ease;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ---------- MOBILE ---------- */
+
+    @media (max-width: 650px) {
+        .photos {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .photo {
+            height: 140px;
+        }
+
+        .letter {
+            padding: 20px;
+            max-height: 55vh;
+        }
+
+        .navigation button {
+            padding: 11px 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="presentation">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+        <div class="content">
+            <div class="big-heart">❤️</div>
+
+            <h1>Happy Birthday!</h1>
+
+            <h2 class="pink">My Beautiful Love 💕</h2>
+
+            <p>
+                Today isn't just another day...
+                <br>
+                It's the day the world became a little brighter
+                because <b>YOU</b> were born.
+            </p>
+
+            <button onclick="nextSlide()">
+                Start ✨
+            </button>
+        </div>
+    </section>
+
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+        <div class="content">
+
+            <h2>To My Favorite Person 🌷</h2>
+
+            <p>
+                If I could give you one thing today,
+                I would give you the ability to see yourself
+                through my eyes, wow english halatang AI noh
+            </p>
+
+            <br>
+
+            <p>
+                Then you'd finally understand
+                <br>
+                just how incredibly special you are to me. ❤️
+            </p>
+
+            <button onclick="nextSlide()">Next 💕</button>
+
+        </div>
+    </section>
+
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+        <div class="content">
+
+            <h2>Our Little Memories 📸</h2>
+
+            <p>Some of my favorite moments are the ones I've spent with you.</p>
+
+            <div class="photos">
+
+                <!-- Replace these images with your own -->
+                <div class="photo">
+                    <img src="photo1.jfif" alt="Our memory">
+                </div>
+
+                <div class="photo">
+                    <img src="photo2.jfif" alt="Our memory">
+                </div>
+
+                <div class="photo">
+                    <img src="photo3.jfif" alt="Our memory">
+                </div>
+
+                <div class="photo">
+                    <img src="photo4.jfif" alt="Our memory">
+                </div>
+
+                <div class="photo">
+                    <img src="photo5.jfif" alt="Our memory">
+                </div>
+
+                <div class="photo">
+                    <img src="photo6.jfif" alt="Our memory">
+                </div>
+
+            </div>
+
+            <button onclick="nextSlide()">Keep Going ❤️</button>
+
+        </div>
+    </section>
+
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+        <div class="content">
+
+            <h2>A Little Letter For You 💌</h2>
+
+            <div class="letter">
+
+                <p>
+                    My love,
+                    <br><br>
+
+                    Happy birthday to the person who means
+                    more to me than I can put into words.
+                    <br><br>
+
+                    Alam ko ang mga gusto mo ay mga love letter, handmade crafts, efforts
+                    tas yung mga bagay na simple pero may worth, you know naman na we're on
+                    tight situation, eto lang naisip kong gawin its not hand written kasi pangit ako sumulat HAHAHAHA
+                    siguro eto nadin yung way ko para humingi ng kapatawaran sayo hindi dahil may ginawa ako,
+                    alam ko kasing nagddoubt kana sakin, sorry kung hindi ko napapatunayan sayo mahal kita, sorry love
+
+                    <br><br>
+                    i hope maging mas masaya ka and mas alagaan mo sana ang sarili mo sa mga oras na wala ako sa tabi mo 
+                    maging mas healthy ka sana mahal na mahal kita palagi, sa oras na ginagawa koto ngayon nag mml tayo HAHAHAHAH
+                    nagddoubt kadon sa sinend ko sa messenger diba, eto yon tinetest ko kung makikita ba sa cp, sorry kung
+                    nagdduda ka dahil sa ginawa ko huhu mahal na mahal kita, i swear wala talaga akong iba T_T
+                    
+                    <br><br>
+                    i hope maging mas wonderful ang panibagong taon ng imong life, nandito lang ako para suportahan ka sa lahat ng bagay
+                    and i hope this suprise you even a little bit, kasi ang alam mo di ako mahilig gumawa ng letter diba diba sorry mahina kasi ako sa ganto HAHAHAHAHA
+
+
+                    <br><br>
+
+                    No matter where life takes us,
+                    I hope we continue making beautiful memories
+                    together. English nanaman madam HAHAHAHAHA
+                    <br><br>
+
+                    Happy birthday, my love. ❤️
+                    <br><br>
+
+                
+                </p>
+
+            </div>
+
+            <button onclick="nextSlide()">One More Thing... 🥺</button>
+
+        </div>
+    </section>
+
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+        <div class="content">
+
+            <div class="big-heart">💖</div>
+
+            <h2>You Are My Favorite Chapter</h2>
+
+            <p>
+                Of all the places I could be,
+                <br>
+                my favorite place is beside you.
+            </p>
+
+            <br>
+
+            <p>
+                Of all the people I could meet,
+                <br>
+                I'm so glad I met you.
+            </p>
+
+            <button onclick="nextSlide()">Wait, click mo ulit</button>
+
+        </div>
+    </section>
+
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+        <div class="content">
+
+            <div class="big-heart">🎂</div>
+
+            <h1>Happy Birthday, Baby! ❤️</h1>
+
+            <p>
+                I hope today reminds you
+                of just how loved you are.
+            </p>
+
+            <br>
+
+            <button onclick="revealSecret()">
+                Last na boss 🎁
+            </button>
+
+            <div id="secretMessage">
+                🌹 Wala akong regalo na materyal na bagay, pero sana sa gantong paraan maipahayag ko sayo na ikaw lamang ang aking minamahal. 🌹
+                I love you! ❤️
+                <br><br>
+              
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+
+<!-- SLIDE COUNTER -->
+<div class="counter">
+    <span id="currentSlide">1</span> / 6
+</div>
+
+
+<!-- NAVIGATION -->
+
+
+
+<!-- Optional music -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+    let current = 0;
+
+    const slides = document.querySelectorAll(".slide");
+    const counter = document.getElementById("currentSlide");
+    const music = document.getElementById("music");
+
+    function showSlide(index) {
+
+        if (index >= slides.length) {
+            index = 0;
+        }
+
+        if (index < 0) {
+            index = slides.length - 1;
+        }
+
+        slides[current].classList.remove("active");
+
+        current = index;
+
+        slides[current].classList.add("active");
+
+        counter.textContent = current + 1;
+    }
+
+
+    function nextSlide() {
+        showSlide(current + 1);
+        startMusic();
+    }
+
+
+    function previousSlide() {
+        showSlide(current - 1);
+    }
+
+
+   function startMusic() {
+    music.volume = 0.5; // 50% volume
+
+    music.play().catch(error => {
+        console.log("Music could not start:", error);
+    });
+}
+
+function nextSlide() {
+    showSlide(current + 1);
+    startMusic();
+}
+
+
+    function revealSecret() {
+
+        const message = document.getElementById("secretMessage");
+
+        message.style.display = "block";
+
+        createHearts(30);
+    }
+
+
+    /* Keyboard controls */
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "ArrowRight" || event.key === " ") {
+            nextSlide();
+        }
+
+        if (event.key === "ArrowLeft") {
+            previousSlide();
+        }
+
+    });
+
+
+    /* Touch/swipe controls */
+
+    let touchStartX = 0;
+
+    document.addEventListener("touchstart", function(event) {
+        touchStartX = event.changedTouches[0].screenX;
+    });
+
+    document.addEventListener("touchend", function(event) {
+
+        const touchEndX = event.changedTouches[0].screenX;
+
+        if (touchEndX < touchStartX - 50) {
+            nextSlide();
+        }
+
+        if (touchEndX > touchStartX + 50) {
+            previousSlide();
+        }
+
+    });
+
+
+    /* Floating hearts */
+
+    function createHeart() {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = ["❤️", "💕", "💖", "💗", "💓", "💘", "🌸"];
+
+        heart.innerHTML =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 9000);
+    }
+
+
+    function createHearts(amount) {
+
+        for (let i = 0; i < amount; i++) {
+
+            setTimeout(() => {
+                createHeart();
+            }, i * 100);
+
+        }
+
+    }
+
+
+    /* Keep hearts floating throughout presentation */
+
+    setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
